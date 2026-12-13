@@ -1,0 +1,185 @@
+{
+  "GeneratedAt": "2026-12-13T14:05:31+09:00",
+  "Hosting": {
+    "Kind": "managed-instance",
+    "Label": "App Service Managed Instance (P1v4)",
+    "SiteName": "contoso-invoice-mi-sample",
+    "ComputerName": "MI0000A3F2",
+    "InstanceId": "6d3f9a2b71c4",
+    "Sku": "PremiumV4",
+    "Region": "East Asia (sample)",
+    "StorageMountType": "AzureFiles",
+    "OperatingSystem": "Windows Server 2022 Datacenter (build 20348.2849)",
+    "NetFramework": "4.8.1 (release 533325)",
+    "Process": "64 ビット / CLR 4.0.30319.42000",
+    "Identity": "IIS APPPOOL\\contoso-invoice-mi-sample",
+    "TimeZone": "Tokyo Standard Time",
+    "CompareUrl": "https://contoso-invoice-std-sample.azurewebsites.net"
+  },
+  "Checks": [
+    {
+      "Id": "webforms", "Order": 0,
+      "Legacy": "ASP.NET Web Forms アプリ本体",
+      "LegacyDetail": "2009 年に構築した .NET Framework の Web Forms アプリ。画面と業務ロジックのコードは移行前のまま。",
+      "Feature": "App Service (Windows) の標準機能",
+      "FeatureDetail": ".NET Framework 4.8 のランタイムは、通常の App Service にも用意されている。",
+      "Status": "ok",
+      "Summary": "アプリ本体は動作しています。違いが出るのは、OS 側の設定に依存する部分です。",
+      "ElapsedMs": 3,
+      "Facts": [
+        { "Label": ".NET Framework", "Value": "4.8.1 (release 533325)", "Mono": false },
+        { "Label": "ワーカー プロセス", "Value": "64 ビット / CLR 4.0.30319.42000", "Mono": false },
+        { "Label": "IIS パイプライン", "Value": "統合モード", "Mono": false },
+        { "Label": "実行 ID", "Value": "IIS APPPOOL\\contoso-invoice-mi-sample", "Mono": true },
+        { "Label": "タイム ゾーン", "Value": "Tokyo Standard Time", "Mono": false }
+      ],
+      "ItemsTitle": null, "Items": [], "Gauge": null, "ConsoleTitle": null, "Console": null, "Error": null
+    },
+    {
+      "Id": "drive", "Order": 1,
+      "Legacy": "ドライブ文字・ファイル共有",
+      "LegacyDetail": "請求書 PDF はファイル サーバーを Z: にマップした共有へ保存する。保存先は Web.config に Z:\\Invoices と固定で書かれている。",
+      "Feature": "ストレージ マウント",
+      "FeatureDetail": "Azure Files の共有をドライブ文字 Z: でマウントする。接続文字列は Key Vault から取得する。",
+      "Status": "ok",
+      "Summary": "Z:\\ への書き込みと読み戻しに成功しました。複数インスタンスで同じ共有を使えます。",
+      "ElapsedMs": 41,
+      "Facts": [
+        { "Label": "保存先 (Web.config)", "Value": "Z:\\Invoices", "Mono": true },
+        { "Label": "ドライブ", "Value": "Z:\\ (Network, NTFS)", "Mono": false },
+        { "Label": "書き込みテスト", "Value": "18 ms  →  Z:\\_heartbeat\\MI0000A3F2.txt", "Mono": true },
+        { "Label": "共有を使っているインスタンス", "Value": "MI0000A3F2", "Mono": false },
+        { "Label": "保存済みの請求書", "Value": "3 件", "Mono": false }
+      ],
+      "ItemsTitle": "共有上の請求書 (新しい順)",
+      "Items": [
+        { "Title": "INV-261213-140211K7", "Subtitle": "株式会社ファブリカム物流  ￥749,066", "Meta": "2026-12-13 14:02:11  /  MI0000A3F2", "Badge": null },
+        { "Title": "INV-261213-135842Q2", "Subtitle": "ノースウィンド商事株式会社  ￥231,654", "Meta": "2026-12-13 13:58:42  /  MI0000A3F2", "Badge": null },
+        { "Title": "INV-261212-180530B9", "Subtitle": "アドベンチャー ワークス株式会社  ￥52,800", "Meta": "2026-12-12 18:05:30  /  MI0000A3F2", "Badge": null }
+      ],
+      "Gauge": { "Label": "共有の使用量", "Ratio": 0.0000021, "Text": "224 KB / 100 GB" },
+      "ConsoleTitle": null, "Console": null, "Error": null
+    },
+    {
+      "Id": "registry", "Order": 2,
+      "Legacy": "レジストリを使う構成",
+      "LegacyDetail": "発行元の社名・登録番号・DB 接続文字列は HKLM\\SOFTWARE\\Contoso\\InvoiceSystem から読む。",
+      "Feature": "レジストリ アダプター + Key Vault",
+      "FeatureDetail": "Key Vault のシークレットを、プランのレジストリ アダプターが HKLM に書き込む。秘密値はアプリの設定やコードに置かない。",
+      "Status": "ok",
+      "Summary": "アプリが必要とする値がすべてそろっています。",
+      "ElapsedMs": 2,
+      "Facts": [
+        { "Label": "キー", "Value": "HKLM\\SOFTWARE\\Contoso\\InvoiceSystem", "Mono": true }
+      ],
+      "ItemsTitle": "レジストリの値 (秘密値はマスク表示)",
+      "Items": [
+        { "Title": "BankAccount", "Subtitle": "コントソ銀行 品川支店 普通預金 1234567", "Meta": "REG_SZ", "Badge": "構成スクリプト" },
+        { "Title": "ConfiguredBy", "Subtitle": "Install.ps1 1.0.0 on MI0000A3F2", "Meta": "REG_SZ", "Badge": "構成スクリプト" },
+        { "Title": "DbConnectionString", "Subtitle": "Server=tcp:sql-legacy.contoso.internal,1433;Initial Catalog=ContosoInvoice;User ID=invoice_app;Password=********", "Meta": "REG_SZ", "Badge": "Key Vault" },
+        { "Title": "IssuerAddress", "Subtitle": "東京都港区港南 2-16-3 コントソ品川ビル 8F", "Meta": "REG_SZ", "Badge": "構成スクリプト" },
+        { "Title": "IssuerName", "Subtitle": "株式会社コントソ商事", "Meta": "REG_SZ", "Badge": "Key Vault" },
+        { "Title": "IssuerPhone", "Subtitle": "03-0000-1234", "Meta": "REG_SZ", "Badge": "構成スクリプト" },
+        { "Title": "IssuerRegistrationNo", "Subtitle": "T1234567890123", "Meta": "REG_SZ", "Badge": "Key Vault" },
+        { "Title": "MaxLinesPerInvoice", "Subtitle": "10", "Meta": "REG_DWORD", "Badge": "Key Vault" }
+      ],
+      "Gauge": null, "ConsoleTitle": null, "Console": null, "Error": null
+    },
+    {
+      "Id": "tool", "Order": 3,
+      "Legacy": "他社製コマンドライン ツール (MSI)",
+      "LegacyDetail": "PDF 作成は Fabrikam ReportWriter の frwcli.exe に任せている。MSI で Program Files にインストールし、ライセンス キーは HKLM に置く決まり。",
+      "Feature": "構成スクリプト (MSI のサイレント インストール)",
+      "FeatureDetail": "Install.ps1 が msiexec /qn で MSI をインストールする。ライセンス キーはレジストリ アダプター経由で Key Vault から配る。",
+      "Status": "ok",
+      "Summary": "frwcli.exe を起動でき、ライセンスも有効です。",
+      "ElapsedMs": 187,
+      "Facts": [
+        { "Label": "インストール情報", "Value": "HKLM\\SOFTWARE\\Fabrikam\\ReportWriter", "Mono": true },
+        { "Label": "実行ファイル", "Value": "C:\\Program Files\\Fabrikam\\ReportWriter\\frwcli.exe", "Mono": true },
+        { "Label": "MSI 製品", "Value": "Fabrikam ReportWriter CLI 3.2.1 (Fabrikam, Inc.)", "Mono": false },
+        { "Label": "ProductCode", "Value": "{3F2B8C1D-6A47-4E0B-9D35-7C1E2A4B6F80}", "Mono": true },
+        { "Label": "インストール日", "Value": "2026-12-13", "Mono": false },
+        { "Label": "ライセンス キー", "Value": "FRW-3200-****-****-2M9X  (Key Vault)", "Mono": false }
+      ],
+      "ItemsTitle": null, "Items": [], "Gauge": null,
+      "ConsoleTitle": "frwcli --version の出力 (142 ms)",
+      "Console": "> \"C:\\Program Files\\Fabrikam\\ReportWriter\\frwcli.exe\" --version\nFabrikam ReportWriter CLI 3.2.1\nCopyright (c) Fabrikam, Inc. All rights reserved.\nRuntime     : .NET Framework CLR 4.0.30319.42000 (64-bit)\nInstall dir : C:\\Program Files\\Fabrikam\\ReportWriter\\\nLicense     : FRW-3200-****-****-2M9X\n\n(exit code 0)",
+      "Error": null
+    },
+    {
+      "Id": "com", "Order": 4,
+      "Legacy": "COM コンポーネント",
+      "LegacyDetail": "消費税の計算は、社内共通部品の COM (ProgID: ContosoLegacy.TaxCalculator) を遅延バインディングで呼び出す。",
+      "Feature": "構成スクリプト (regasm による COM 登録)",
+      "FeatureDetail": "Install.ps1 が DLL を配置し、regasm /codebase で HKCR に登録する。",
+      "Status": "ok",
+      "Summary": "COM オブジェクトを生成し、税額計算を呼び出せました。",
+      "ElapsedMs": 9,
+      "Facts": [
+        { "Label": "ProgID", "Value": "ContosoLegacy.TaxCalculator", "Mono": true },
+        { "Label": "CLSID", "Value": "{6363C498-7354-41A0-9FC5-F65501E73BBE}", "Mono": true },
+        { "Label": "InprocServer32", "Value": "mscoree.dll", "Mono": true },
+        { "Label": "CodeBase", "Value": "file:///C:/Program Files/Contoso/LegacyComponents/ContosoLegacy.TaxCalculator.dll", "Mono": true },
+        { "Label": "ThreadingModel", "Value": "Both", "Mono": false }
+      ],
+      "ItemsTitle": null, "Items": [], "Gauge": null,
+      "ConsoleTitle": "COM の呼び出し結果",
+      "Console": "> Set calc = CreateObject(\"ContosoLegacy.TaxCalculator\")\n> calc.Version\nContosoLegacy.TaxCalculator 1.4.0\n> calc.CalcTax(12345, 1)   ' 標準税率 10%\n1234\n> calc.CalcTax(12345, 2)   ' 軽減税率 8%\n987",
+      "Error": null
+    },
+    {
+      "Id": "msmq", "Order": 5,
+      "Legacy": "Windows の機能 (MSMQ)",
+      "LegacyDetail": "請求書の発行は、MSMQ のプライベート キューを通じて基幹システムの夜間バッチへ通知する。",
+      "Feature": "構成スクリプト (Windows 機能の有効化)",
+      "FeatureDetail": "Install.ps1 が MSMQ を有効にし、キューの作成とアクセス権の設定まで行う。",
+      "Status": "ok",
+      "Summary": "キューに接続できました。",
+      "ElapsedMs": 24,
+      "Facts": [
+        { "Label": "キュー", "Value": ".\\private$\\contoso-invoice-events", "Mono": true },
+        { "Label": "MSMQ サービス", "Value": "Message Queuing: Running", "Mono": false },
+        { "Label": "キュー内のメッセージ", "Value": "3 件", "Mono": false }
+      ],
+      "ItemsTitle": "最近のメッセージ",
+      "Items": [
+        { "Title": "INV-261213-140211K7", "Subtitle": "{\"type\":\"InvoiceIssued\",\"invoiceNumber\":\"INV-261213-140211K7\",\"customer\":\"株式会社ファブリカム物流\",\"total\":749066,\"pdf\":\"2026-12/INV-261213-140211K7.pdf\",...", "Meta": "2026-12-13 14:02:11", "Badge": null },
+        { "Title": "INV-261213-135842Q2", "Subtitle": "{\"type\":\"InvoiceIssued\",\"invoiceNumber\":\"INV-261213-135842Q2\",\"customer\":\"ノースウィンド商事株式会社\",\"total\":231654,\"pdf\":\"2026-12/INV-261213-135842Q2.pdf\",...", "Meta": "2026-12-13 13:58:42", "Badge": null }
+      ],
+      "Gauge": null, "ConsoleTitle": null, "Console": null, "Error": null
+    },
+    {
+      "Id": "setup", "Order": 6,
+      "Legacy": "サーバー構築手順書",
+      "LegacyDetail": "オンプレミスでは、サーバー構築時に手順書を見ながら MSI の導入や COM 登録を手作業で行っていた。",
+      "Feature": "構成スクリプト (Install.ps1)",
+      "FeatureDetail": "インスタンスが起動するたびに Install.ps1 が管理者権限で実行され、毎回同じ状態に構成される。",
+      "Status": "ok",
+      "Summary": "このインスタンスの起動時に、構成スクリプトが最後まで実行されています。",
+      "ElapsedMs": 4,
+      "Facts": [
+        { "Label": "実行記録", "Value": "C:\\ContosoSetup\\setup-status.json", "Mono": true },
+        { "Label": "実行したホスト", "Value": "MI0000A3F2", "Mono": false },
+        { "Label": "開始", "Value": "2026-12-13 13:41:07 +09:00", "Mono": false },
+        { "Label": "完了", "Value": "2026-12-13 13:42:55 +09:00", "Mono": false },
+        { "Label": "スクリプトのバージョン", "Value": "1.0.0", "Mono": false }
+      ],
+      "ItemsTitle": "Install.ps1 の各手順",
+      "Items": [
+        { "Title": "Install Fabrikam ReportWriter CLI (MSI)", "Subtitle": "msiexec /i /qn finished with exit code 0; installed C:\\Program Files\\Fabrikam\\ReportWriter\\frwcli.exe", "Meta": "6.2 秒", "Badge": "Succeeded" },
+        { "Title": "Register COM component ContosoLegacy.TaxCalculator", "Subtitle": "RegAsm /codebase succeeded (Framework64, Framework); ProgID ContosoLegacy.TaxCalculator -> C:\\Program Files\\Contoso\\LegacyComponents\\ContosoLegacy.TaxCalculator.dll", "Meta": "2.1 秒", "Badge": "Succeeded" },
+        { "Title": "Enable Windows feature MSMQ-Server", "Subtitle": "Install-WindowsFeature MSMQ-Server succeeded (restart needed: No)", "Meta": "97.4 秒", "Badge": "Succeeded" },
+        { "Title": "Create private queue contoso-invoice-events", "Subtitle": "created .\\private$\\contoso-invoice-events and granted FullControl to Everyone", "Meta": "0.8 秒", "Badge": "Succeeded" },
+        { "Title": "Write non-secret registry values", "Subtitle": "wrote HKLM\\SOFTWARE\\Contoso\\InvoiceSystem: IssuerAddress, IssuerPhone, BankAccount, ConfiguredBy", "Meta": "0.1 秒", "Badge": "Succeeded" },
+        { "Title": "Grant read access to C:\\ContosoSetup", "Subtitle": "granted Everyone read access", "Meta": "0.1 秒", "Badge": "Succeeded" }
+      ],
+      "Gauge": null,
+      "ConsoleTitle": "install.log (末尾)",
+      "Console": "2026-12-13 13:41:07 Install.ps1 1.0.0 started on MI0000A3F2 as NT AUTHORITY\\SYSTEM\n2026-12-13 13:41:13 [SUCCEEDED] Install Fabrikam ReportWriter CLI (MSI) - msiexec /i /qn finished with exit code 0\n2026-12-13 13:41:15 [SUCCEEDED] Register COM component ContosoLegacy.TaxCalculator - RegAsm /codebase succeeded (Framework64, Framework)\n2026-12-13 13:42:53 [SUCCEEDED] Enable Windows feature MSMQ-Server - Install-WindowsFeature MSMQ-Server succeeded\n2026-12-13 13:42:54 [SUCCEEDED] Create private queue contoso-invoice-events - created .\\private$\\contoso-invoice-events\n2026-12-13 13:42:54 [SUCCEEDED] Write non-secret registry values - wrote HKLM\\SOFTWARE\\Contoso\\InvoiceSystem\n2026-12-13 13:42:55 [SUCCEEDED] Grant read access to C:\\ContosoSetup - granted Everyone read access\n2026-12-13 13:42:55 Install.ps1 finished: Succeeded (0 failed step(s))",
+      "Error": null
+    }
+  ],
+  "OkCount": 7,
+  "Total": 7
+}

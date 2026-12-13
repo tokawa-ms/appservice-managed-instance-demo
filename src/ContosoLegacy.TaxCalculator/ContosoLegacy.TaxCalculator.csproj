@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>ContosoLegacy.TaxCalculator</AssemblyName>
+    <RootNamespace>ContosoLegacy.TaxCalculator</RootNamespace>
+    <Version>1.4.0</Version>
+    <Company>Contoso, Ltd.</Company>
+    <Product>Contoso Legacy Components</Product>
+    <Description>In-house COM component for Japanese consumption tax calculation (qualified invoice rules).</Description>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+</Project>

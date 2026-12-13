@@ -1,0 +1,239 @@
+{
+  "GeneratedAt": "2026-12-13T15:02:43+09:00",
+  "Hosting": {
+    "Kind": "standard",
+    "Label": "App Service (B1, マルチテナント)",
+    "SiteName": "contoso-invoice-std-sample",
+    "ComputerName": "STD0000B7C1",
+    "InstanceId": "a1b2c3d4e5f6",
+    "Sku": "Basic",
+    "Region": "Japan West",
+    "OperatingSystem": "Windows Server 2022 Datacenter Azure Edition (build 20348.5773)",
+    "NetFramework": "4.8.1 (release 533509)",
+    "Process": "64 ビット / CLR 4.0.30319.42000",
+    "Identity": "IIS APPPOOL\\contoso-invoice-std-sample",
+    "TimeZone": "Tokyo Standard Time",
+    "CompareUrl": "https://contoso-invoice-mi-sample.azurewebsites.net"
+  },
+  "Checks": [
+    {
+      "Id": "webforms",
+      "Order": 0,
+      "Legacy": "ASP.NET Web Forms アプリ本体",
+      "LegacyDetail": "2009 年に構築した .NET Framework の Web Forms アプリ。画面と業務ロジックのコードは移行前のまま。",
+      "Feature": "App Service (Windows) の標準機能",
+      "FeatureDetail": ".NET Framework 4.8 のランタイムは、通常の App Service にも用意されている。",
+      "Status": "ok",
+      "Summary": "アプリ本体は動作しています。違いが出るのは、OS 側の設定に依存する部分です。",
+      "ElapsedMs": 1,
+      "Facts": [
+        {
+          "Label": ".NET Framework",
+          "Value": "4.8.1 (release 533509)",
+          "Mono": false
+        },
+        {
+          "Label": "ワーカー プロセス",
+          "Value": "64 ビット / CLR 4.0.30319.42000",
+          "Mono": false
+        },
+        {
+          "Label": "IIS パイプライン",
+          "Value": "統合モード",
+          "Mono": false
+        },
+        {
+          "Label": "実行 ID",
+          "Value": "IIS APPPOOL\\contoso-invoice-std-sample",
+          "Mono": true
+        },
+        {
+          "Label": "タイム ゾーン",
+          "Value": "Tokyo Standard Time",
+          "Mono": false
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": null
+    },
+    {
+      "Id": "drive",
+      "Order": 1,
+      "Legacy": "ドライブ文字・ファイル共有",
+      "LegacyDetail": "請求書 PDF はファイル サーバーを Z: にマップした共有へ保存する。保存先は Web.config に Z:\\Invoices と固定で書かれている。",
+      "Feature": "ストレージ マウント",
+      "FeatureDetail": "Azure Files の共有をドライブ文字 Z: でマウントする。接続文字列は Key Vault から取得する。",
+      "Status": "ng",
+      "Summary": "Z:\\ ドライブが無いため、請求書を保存できません。",
+      "ElapsedMs": 27,
+      "Facts": [
+        {
+          "Label": "保存先 (Web.config)",
+          "Value": "Z:\\Invoices",
+          "Mono": true
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": {
+        "Type": "System.IO.IOException",
+        "Message": "The device is not ready.",
+        "HResult": "0x80070015"
+      }
+    },
+    {
+      "Id": "registry",
+      "Order": 2,
+      "Legacy": "レジストリを使う構成",
+      "LegacyDetail": "発行元の社名・登録番号・DB 接続文字列は HKLM\\SOFTWARE\\Contoso\\InvoiceSystem から読む。",
+      "Feature": "レジストリ アダプター + Key Vault",
+      "FeatureDetail": "Key Vault のシークレットを、プランのレジストリ アダプターが HKLM に書き込む。秘密値はアプリの設定やコードに置かない。",
+      "Status": "ng",
+      "Summary": "レジストリ キーが無いため、発行元情報を読み込めません。",
+      "ElapsedMs": 57,
+      "Facts": [
+        {
+          "Label": "キー",
+          "Value": "HKLM\\SOFTWARE\\Contoso\\InvoiceSystem",
+          "Mono": true
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": {
+        "Type": "ContosoInvoice.Web.Legacy.LegacyDependencyException",
+        "Message": "レジストリ キー HKLM\\SOFTWARE\\Contoso\\InvoiceSystem が存在しません。",
+        "HResult": "0x80131500"
+      }
+    },
+    {
+      "Id": "tool",
+      "Order": 3,
+      "Legacy": "他社製コマンドライン ツール (MSI)",
+      "LegacyDetail": "PDF 作成は Fabrikam ReportWriter の frwcli.exe に任せている。MSI で Program Files にインストールし、ライセンス キーは HKLM に置く決まり。",
+      "Feature": "構成スクリプト (MSI のサイレント インストール)",
+      "FeatureDetail": "Install.ps1 が msiexec /qn で MSI をインストールする。ライセンス キーはレジストリ アダプター経由で Key Vault から配る。",
+      "Status": "ng",
+      "Summary": "ツールがインストールされていないため、PDF を作成できません。",
+      "ElapsedMs": 8,
+      "Facts": [
+        {
+          "Label": "インストール情報",
+          "Value": "HKLM\\SOFTWARE\\Fabrikam\\ReportWriter",
+          "Mono": true
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": {
+        "Type": "ContosoInvoice.Web.Legacy.LegacyDependencyException",
+        "Message": "HKLM\\SOFTWARE\\Fabrikam\\ReportWriter が存在しません。Fabrikam ReportWriter CLI (MSI) がインストールされていません。",
+        "HResult": "0x80131500"
+      }
+    },
+    {
+      "Id": "com",
+      "Order": 4,
+      "Legacy": "COM コンポーネント",
+      "LegacyDetail": "消費税の計算は、社内共通部品の COM (ProgID: ContosoLegacy.TaxCalculator) を遅延バインディングで呼び出す。",
+      "Feature": "構成スクリプト (regasm による COM 登録)",
+      "FeatureDetail": "Install.ps1 が DLL を配置し、regasm /codebase で HKCR に登録する。",
+      "Status": "ng",
+      "Summary": "ProgID が登録されていないため、COM オブジェクトを生成できません。",
+      "ElapsedMs": 21,
+      "Facts": [
+        {
+          "Label": "ProgID",
+          "Value": "ContosoLegacy.TaxCalculator",
+          "Mono": true
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": {
+        "Type": "System.Runtime.InteropServices.COMException",
+        "Message": "Invalid class string (Exception from HRESULT: 0x800401F3 (CO_E_CLASSSTRING))",
+        "HResult": "0x800401F3"
+      }
+    },
+    {
+      "Id": "msmq",
+      "Order": 5,
+      "Legacy": "Windows の機能 (MSMQ)",
+      "LegacyDetail": "請求書の発行は、MSMQ のプライベート キューを通じて基幹システムの夜間バッチへ通知する。",
+      "Feature": "構成スクリプト (Windows 機能の有効化)",
+      "FeatureDetail": "Install.ps1 が MSMQ を有効にし、キューの作成とアクセス権の設定まで行う。",
+      "Status": "ng",
+      "Summary": "MSMQ が使えないため、基幹システムへ通知できません。",
+      "ElapsedMs": 246,
+      "Facts": [
+        {
+          "Label": "キュー",
+          "Value": ".\\private$\\contoso-invoice-events",
+          "Mono": true
+        },
+        {
+          "Label": "MSMQ サービス",
+          "Value": "取得できません (Service MSMQ was not found on computer '.'.)",
+          "Mono": false
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": {
+        "Type": "System.InvalidOperationException",
+        "Message": "Message Queuing has not been installed on this computer.",
+        "HResult": "0x80131509"
+      }
+    },
+    {
+      "Id": "setup",
+      "Order": 6,
+      "Legacy": "サーバー構築手順書",
+      "LegacyDetail": "オンプレミスでは、サーバー構築時に手順書を見ながら MSI の導入や COM 登録を手作業で行っていた。",
+      "Feature": "構成スクリプト (Install.ps1)",
+      "FeatureDetail": "インスタンスが起動するたびに Install.ps1 が管理者権限で実行され、毎回同じ状態に構成される。",
+      "Status": "ng",
+      "Summary": "構成スクリプトの実行記録がありません。",
+      "ElapsedMs": 12,
+      "Facts": [
+        {
+          "Label": "実行記録",
+          "Value": "C:\\ContosoSetup\\setup-status.json",
+          "Mono": true
+        }
+      ],
+      "ItemsTitle": null,
+      "Items": [],
+      "Gauge": null,
+      "ConsoleTitle": null,
+      "Console": null,
+      "Error": {
+        "Type": "System.IO.DirectoryNotFoundException",
+        "Message": "Could not find a part of the path 'C:\\ContosoSetup\\setup-status.json'.",
+        "HResult": "0x80070003"
+      }
+    }
+  ],
+  "OkCount": 1,
+  "Total": 7
+}

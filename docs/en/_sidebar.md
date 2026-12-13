@@ -1,0 +1,16 @@
+- Getting started
+  - [Overview](/en/)
+- How it works
+  - [Architecture](architecture.md)
+  - [App implementation](app.md)
+  - [Managed Instance configuration](managed-instance.md)
+- Try it
+  - [Setup and build](setup.md)
+  - [Deployment](deploy.md)
+  - [Walkthrough](walkthrough.md)
+  - [Local checks and tests](local.md)
+- Reference
+  - [Validation results](validation.md)
+  - [Troubleshooting](troubleshooting.md)
+  - [Costs and cleanup](cleanup.md)
+  - [Creating the demo video](video.md)

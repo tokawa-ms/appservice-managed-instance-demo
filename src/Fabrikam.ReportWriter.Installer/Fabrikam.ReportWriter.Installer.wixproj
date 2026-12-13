@@ -1,0 +1,18 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <!-- Fabrikam ReportWriter CLI のベンダー提供インストーラーを模した MSI。
+       WiX v6 以降は Open Source Maintenance Fee の EULA が適用されるため、v5 系に固定している。 -->
+  <PropertyGroup>
+    <OutputName>Fabrikam.ReportWriter</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <FrwBinDir>$(MSBuildThisFileDirectory)..\Fabrikam.ReportWriter\bin\$(Configuration)\net48\</FrwBinDir>
+    <DefineConstants>FrwBinDir=$(FrwBinDir)</DefineConstants>
+    <!-- ICE 検証は管理者権限が必要なため、通常のビルドでは省略する -->
+    <SuppressValidation>true</SuppressValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Fabrikam.ReportWriter\Fabrikam.ReportWriter.csproj" />
+  </ItemGroup>
+
+</Project>

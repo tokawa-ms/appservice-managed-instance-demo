@@ -1,0 +1,41 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="ContosoInvoice.Web.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="<%: UiText.Lang %>">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contoso 請求書発行システム</title>
+    <link rel="stylesheet" href="~/Content/site.css?v=1" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body id="PageBody" runat="server">
+    <form id="MainForm" runat="server">
+        <header class="site-header">
+            <a class="brand" href="<%: ResolveUrl("~/") %>">
+                <span class="brand-mark" aria-hidden="true">C</span>
+                <span class="brand-text">
+                    <strong><%: UiText.T("Contoso 請求書発行システム", "Contoso Invoicing System") %></strong>
+                    <small>ASP.NET Web Forms / .NET Framework 4.8</small>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="<%: UiText.T("メイン メニュー", "Main menu") %>">
+                <a href="<%: ResolveUrl("~/") %>" class="<%: NavClass("dashboard") %>"><%: UiText.T("移行ダッシュボード", "Migration dashboard") %></a>
+                <a href="<%: ResolveUrl("~/Invoices.aspx") %>" class="<%: NavClass("invoices") %>"><%: UiText.T("請求書発行", "Invoicing") %></a>
+            </nav>
+            <div class="host-badge host-<%: Hosting.Kind %>" title="<%: Hosting.OperatingSystem %>">
+                <span class="host-dot" aria-hidden="true"></span>
+                <span class="host-label"><%: Hosting.Label %></span>
+                <span class="host-name"><%: Hosting.ComputerName %></span>
+            </div>
+        </header>
+        <main class="site-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+        <footer class="site-footer">
+            <span><%: UiText.T("Contoso 請求書発行システム (デモ)", "Contoso Invoicing System (demo)") %></span>
+            <span><%: Hosting.SiteName ?? "local" %> / <%: Hosting.ComputerName %> / <%: Hosting.OperatingSystem %></span>
+        </footer>
+    </form>
+    <asp:ContentPlaceHolder ID="Scripts" runat="server" />
+</body>
+</html>

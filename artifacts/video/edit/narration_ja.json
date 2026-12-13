@@ -1,0 +1,343 @@
+{
+  "language": "ja-JP",
+  "voice": "DragonLatestNeural",
+  "timeline": "work/timeline.json",
+  "video": "contoso-invoice-managed-instance-demo.mp4",
+  "output": "contoso-invoice-managed-instance-demo-narrated.mp4",
+  "script": "読み上げ原稿.md",
+  "aliases": {
+    "Web Forms": "ウェブ フォームズ",
+    "App Service": "アップ サービス",
+    "Managed Instance": "マネージド インスタンス",
+    "app.zip": "アップ ジップ",
+    "zip": "ジップ",
+    "OS": "オーエス",
+    "Bicep": "バイセップ",
+    "isCustomMode": "イズ カスタム モード",
+    "true": "トゥルー",
+    "ID": "アイディー",
+    "Install.ps1": "インストール ピーエスワン",
+    "Blob": "ブロブ",
+    "CLI": "シーエルアイ",
+    "MSI": "エムエスアイ",
+    "COM": "コム",
+    "RegAsm": "レグアズム",
+    "MSMQ": "エムエスエムキュー",
+    "Key Vault": "キー ボルト",
+    "HKLM": "エイチ ケー エル エム",
+    "Z:": "ゼット",
+    "VNet": "ブイネット",
+    "Log Analytics": "ログ アナリティクス",
+    "PDF": "ピーディーエフ"
+  },
+  "cues": [
+    {
+      "id": "intro",
+      "part": "title",
+      "at": 0.3,
+      "screen": "タイトル",
+      "text": "古い Web Forms アプリを、App Service で動かします。"
+    },
+    {
+      "id": "same",
+      "part": "same",
+      "at": 0.6,
+      "screen": "移行ダッシュボード（「同じパッケージを配置」を拡大）",
+      "text": "同じ app.zip を、2 種類のプランに配置しました。"
+    },
+    {
+      "id": "scores",
+      "part": "same",
+      "at": 4.3,
+      "screen": "B1 の 1 / 7 → MI の 7 / 7 を拡大",
+      "text": "通常の App Service で動いたのは 7 項目中 1 項目、Managed Instance では 7 項目すべてです。"
+    },
+    {
+      "id": "arch",
+      "part": "arch",
+      "at": 0.4,
+      "screen": "構成図（構成スクリプトを拡大）",
+      "text": "OS 側の前提は、Managed Instance プランの 3 つの機能で用意します。"
+    },
+    {
+      "id": "arch_list",
+      "part": "arch",
+      "at": 5.0,
+      "screen": "構成図（レジストリ アダプター → ストレージ マウントを拡大）",
+      "text": "構成スクリプト、レジストリ アダプター、ストレージ マウントです。"
+    },
+    {
+      "id": "plan",
+      "part": "plan",
+      "at": 0.5,
+      "screen": "resources.bicep（isCustomMode とプランのマネージド ID を拡大）",
+      "text": "Bicep では、isCustomMode を true にして、プラン用のマネージド ID を割り当てます。"
+    },
+    {
+      "id": "install",
+      "part": "install",
+      "at": 0.5,
+      "screen": "resources.bicep（installScripts を拡大）",
+      "text": "起動のたびに Install.ps1 を実行します。zip ファイルは、Blob ストレージから取得します。"
+    },
+    {
+      "id": "msi",
+      "part": "msi",
+      "at": 0.5,
+      "screen": "Install.ps1（msiexec の行を拡大）",
+      "text": "中身は、オンプレミスの構築手順そのままです。他社製 CLI の MSI を、サイレント インストールします。"
+    },
+    {
+      "id": "regasm",
+      "part": "regasm",
+      "at": 0.6,
+      "screen": "Install.ps1（RegAsm の行を拡大）",
+      "text": "社内の COM コンポーネントは、RegAsm で登録します。"
+    },
+    {
+      "id": "msmq",
+      "part": "msmq",
+      "at": 0.5,
+      "screen": "Install.ps1（Install-WindowsFeature を拡大）",
+      "text": "MSMQ は、Windows の機能として追加します。"
+    },
+    {
+      "id": "tz",
+      "part": "tz",
+      "at": 0.5,
+      "screen": "Install.ps1（Set-TimeZone を拡大）",
+      "text": "タイム ゾーンも東京に合わせます。どれも管理者権限で実行されます。"
+    },
+    {
+      "id": "registry",
+      "part": "registry",
+      "at": 0.5,
+      "screen": "resources.bicep（registryAdapters を拡大）",
+      "text": "レジストリ アダプターは、Key Vault のシークレットを HKLM の値として書き込みます。"
+    },
+    {
+      "id": "mount",
+      "part": "mount",
+      "at": 0.5,
+      "screen": "resources.bicep（Azure Files のマウント設定を拡大）",
+      "text": "ストレージ マウントで、ファイル共有を Z: ドライブに割り当てます。接続文字列も Key Vault に置きます。"
+    },
+    {
+      "id": "network",
+      "part": "network",
+      "at": 0.5,
+      "screen": "resources.bicep（storageMounts と network を拡大）",
+      "text": "VNet 統合で、パブリック アクセスを無効にした Blob ストレージと Key Vault に接続します。"
+    },
+    {
+      "id": "drive_std",
+      "part": "drive",
+      "at": 0.2,
+      "screen": "ダッシュボードの Z: ドライブ（B1 のエラーを拡大）",
+      "text": "動作を確認します。通常の App Service には、Z: ドライブがありません。"
+    },
+    {
+      "id": "drive_mi",
+      "part": "drive",
+      "at": 5.3,
+      "screen": "Z: ドライブ（MI の書き込み結果を拡大）",
+      "text": "Managed Instance では、読み書きできます。"
+    },
+    {
+      "id": "reg_std",
+      "part": "reg",
+      "at": 1.0,
+      "screen": "レジストリ（B1 のエラーを拡大）",
+      "text": "レジストリも、通常の App Service にはキー自体がありません。"
+    },
+    {
+      "id": "reg_mi",
+      "part": "reg",
+      "at": 4.8,
+      "screen": "レジストリ（MI のキーを拡大）",
+      "text": "Managed Instance では、HKLM から値を読み取れます。"
+    },
+    {
+      "id": "reg_kv",
+      "part": "reg_more",
+      "at": 1.9,
+      "screen": "レジストリ（Key Vault から届いた値を拡大）",
+      "text": "社名や接続文字列は、Key Vault の値です。"
+    },
+    {
+      "id": "reg_script",
+      "part": "reg_more",
+      "at": 5.2,
+      "screen": "レジストリ（構成スクリプトが書いた値を拡大）",
+      "text": "電話番号などは、構成スクリプトが書き込んだ値です。"
+    },
+    {
+      "id": "tool_std",
+      "part": "tool",
+      "at": 1.2,
+      "screen": "他社製 CLI（B1 のエラーを拡大）",
+      "text": "他社製 CLI は、通常の App Service には入っていません。"
+    },
+    {
+      "id": "tool_mi",
+      "part": "tool",
+      "at": 4.6,
+      "screen": "他社製 CLI（frwcli --version の出力を拡大）",
+      "text": "Managed Instance では起動でき、PDF も生成できます。"
+    },
+    {
+      "id": "com_std",
+      "part": "com",
+      "at": 1.4,
+      "screen": "COM（B1 のエラーを拡大）",
+      "text": "COM も、通常の App Service ではクラスが未登録です。"
+    },
+    {
+      "id": "com_mi",
+      "part": "com",
+      "at": 4.6,
+      "screen": "COM（MI の結果を拡大）",
+      "text": "Managed Instance では、オブジェクトを生成できます。"
+    },
+    {
+      "id": "msmq_std",
+      "part": "msmq_row",
+      "at": 1.4,
+      "screen": "MSMQ（B1 のエラーを拡大）",
+      "text": "MSMQ も、通常の App Service にはありません。"
+    },
+    {
+      "id": "msmq_mi",
+      "part": "msmq_row",
+      "at": 4.6,
+      "screen": "MSMQ（MI の結果を拡大）",
+      "text": "Managed Instance では、キューに送信できます。"
+    },
+    {
+      "id": "setup",
+      "part": "setup",
+      "at": 1.0,
+      "screen": "構成スクリプトの実行結果（実行の概要を拡大）",
+      "text": "構成スクリプトの実行結果も確認できます。同じログは、Log Analytics にも届きます。"
+    },
+    {
+      "id": "setup_steps",
+      "part": "setup_more",
+      "at": 1.0,
+      "screen": "構成スクリプトの実行結果（MSI → MSMQ のステップを拡大）",
+      "text": "手順書の各ステップが起動のたびに実行されるので、インスタンスが入れ替わっても同じ構成になります。"
+    },
+    {
+      "id": "issue",
+      "part": "inv_mi",
+      "at": 0.6,
+      "screen": "請求書発行（MI）：発行ボタンを拡大",
+      "text": "では、Managed Instance で請求書を発行します。"
+    },
+    {
+      "id": "steps",
+      "part": "inv_mi",
+      "at": 5.0,
+      "screen": "請求書発行（MI）：5 つの手順を拡大",
+      "text": "レジストリ、[150ms]COM、[150ms]CLI、[150ms]Z: ドライブ、[150ms]MSMQ の順に処理します。"
+    },
+    {
+      "id": "result",
+      "part": "result",
+      "at": 0.6,
+      "screen": "請求書発行（MI）：PDF のリンクを拡大",
+      "text": "5 つの手順が、すべて成功しました。"
+    },
+    {
+      "id": "pdf",
+      "part": "pdf",
+      "at": 0.5,
+      "screen": "請求書 PDF（全体）",
+      "text": "他社製 CLI が作成した、請求書の PDF です。"
+    },
+    {
+      "id": "pdf_issuer",
+      "part": "pdf",
+      "at": 4.5,
+      "screen": "請求書 PDF（発行元と登録番号に寄る）",
+      "text": "発行元の社名と登録番号は、レジストリから読み込んだ値です。"
+    },
+    {
+      "id": "pdf_footer",
+      "part": "pdf",
+      "at": 9.4,
+      "screen": "請求書 PDF（フッターに寄る）",
+      "text": "フッターには、CLI の情報が入ります。"
+    },
+    {
+      "id": "lists_z",
+      "part": "lists",
+      "at": 1.6,
+      "screen": "請求書発行（MI）：発行済みの一覧を拡大",
+      "text": "PDF は、Z: ドライブの発行済み一覧に入りました。"
+    },
+    {
+      "id": "lists_q",
+      "part": "lists",
+      "at": 5.0,
+      "screen": "請求書発行（MI）：キューの送信履歴を拡大",
+      "text": "MSMQ にも、通知が送られています。"
+    },
+    {
+      "id": "std_issue",
+      "part": "inv_std",
+      "at": 0.6,
+      "screen": "請求書発行（B1）：発行ボタンを拡大",
+      "text": "通常の App Service でも、同じように発行してみます。"
+    },
+    {
+      "id": "std_stop",
+      "part": "inv_std",
+      "at": 5.8,
+      "screen": "請求書発行（B1）：最初の手順のエラーを拡大",
+      "text": "最初のレジストリの手順で止まりました。HKLM にキーがないためです。"
+    },
+    {
+      "id": "end",
+      "part": "end",
+      "at": 0.5,
+      "screen": "エンドカード",
+      "text": "アプリのコードはそのまま。OS の前提は、プランで用意できます。"
+    }
+  ],
+  "doc": {
+    "title": "読み上げ原稿：OS に依存する .NET Framework アプリを、Managed Instance で App Service へ",
+    "bullets": [
+      "動画：`contoso-invoice-managed-instance-demo.mp4`（{duration}、1920×1080、30 fps、無音）。この原稿で読み上げ音声を付けた版は `contoso-invoice-managed-instance-demo-narrated.mp4` です。",
+      "時間は動画上の位置で、読み上げ音声を付けた版の実際の発話区間です。各区間の開始に合わせて読み始めます。",
+      "字幕は画面上部に、注目する箇所は拡大鏡で表示します。画面右上の 4 つの段階（同じアプリ／MI の構成／動作確認／請求書発行）で、いまの位置を示します。"
+    ],
+    "headings": {
+      "cues": "区間ごとの原稿",
+      "columns": [
+        "時間",
+        "画面",
+        "字幕",
+        "読み上げ"
+      ],
+      "full": "通し原稿",
+      "ssml": "読み方（SSML の sub 要素）",
+      "term": "表記",
+      "reading": "読み",
+      "notes": "映像の補足"
+    },
+    "same_caption": "（同上）",
+    "no_caption": "（なし）",
+    "ssml_note": "読み上げ音声は、次の表記を `<sub alias=\"読み\">表記</sub>` に置き換えて合成しています。区間ごとの SSML は、narrate.py の実行時に `artifacts/video/narration/ja` へ出力されます (リポジトリには含めていません)。",
+    "notes": [
+      "収録：2026 年 12 月 13 日、East Asia リージョンの実環境。Managed Instance は P1v4（Windows Server 2022 Datacenter、.NET Framework 4.8）、比較用の通常の App Service は B1 です。",
+      "早送りの区間はありません。ダッシュボードと請求書発行の画面は、実際の応答をそのまま収録しています。",
+      "Z: ドライブ：収録したサブスクリプションでは、Azure Policy でストレージ アカウントの共有キー アクセスが無効になるため、Azure Files をマウントできません。このため、収録ではマウントの種類を LocalStorage（インスタンスのローカル一時ストレージ。容量 2 GB、インスタンスの入れ替えで消える）にしています。コード画面は、既定の Azure Files の設定です。",
+      "構成スクリプト（Install.ps1 1.1.2）は、実行の開始から約 42 秒ですべてのステップを終えました。主な内訳は、MSMQ の機能追加 39.4 秒、MSI のインストール 1.2 秒、COM の登録 1.0 秒です。",
+      "通常の App Service のエラーは、Z: ドライブが `DirectoryNotFoundException`、レジストリが `LegacyDependencyException`（キーが存在しない）、COM が `CO_E_CLASSSTRING (0x800401F3)`、MSMQ が「Message Queuing has not been installed」です。",
+      "請求書 PDF は、Windows の PDF レンダラーで画像にして、拡大と移動をしています。",
+      "会社名、登録番号、請求データ、ライセンス キーは架空のデモデータです。Fabrikam ReportWriter（frwcli.exe）は、他社製ツールの代わりにこのリポジトリで作った模擬ツールです。",
+      "読み上げ音声は、Azure AI Speech のパーソナル ボイス（DragonLatestNeural）で合成し、-16 LUFS に正規化しています。作り直す手順は README の「デモ動画」を参照してください。"
+    ]
+  }
+}

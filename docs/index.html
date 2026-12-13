@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Service Managed Instance デモ</title>
+  <meta name="description" content="ASP.NET Web Forms (.NET Framework 4.8) アプリを、コードを変えずに Azure App Service Managed Instance で動かすデモの実験手順と実装の解説。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <style>
+    :root {
+      --base-font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+    }
+    body { font-family: var(--base-font-family); }
+    .markdown-section { max-width: 920px; }
+    .markdown-section p, .markdown-section li { line-height: 1.8; }
+    .markdown-section table { display: block; overflow-x: auto; }
+    .markdown-section td, .markdown-section th { vertical-align: top; }
+    .markdown-section img { border: 1px solid #e3e6ea; border-radius: 4px; }
+    .markdown-section .mermaid { margin: 1.5em 0; text-align: center; }
+    .markdown-section .mermaid svg { max-width: 100%; height: auto; }
+    .app-nav a.lang-active { color: var(--theme-color, #42b983); font-weight: 600; border-bottom: 2px solid var(--theme-color, #42b983); }
+    .sidebar > h1 { font-size: 1.05rem; margin: 0 auto 1rem; padding: 0 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#/">日本語</a></li>
+      <li><a href="#/en/">English</a></li>
+    </ul>
+  </nav>
+  <div id="app">Loading…</div>
+  <script>
+    (function () {
+      var SITE_NAME = { ja: 'App Service Managed Instance デモ', en: 'App Service Managed Instance Demo' };
+
+      function isEnglish(path) {
+        return /^\/en(\/|$)/.test(path);
+      }
+
+      function escapeHtml(text) {
+        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // 日本語のページと英語のページは同じファイル名で対応させている (/deploy <-> /en/deploy)。
+      function languagePlugin(hook, vm) {
+        hook.doneEach(function () {
+          var path = vm.route.path;
+          var en = isEnglish(path);
+          var page = en ? path.slice(3) : path;
+          if (!page) page = '/';
+
+          document.documentElement.lang = en ? 'en' : 'ja';
+          var name = document.querySelector('.app-name-link');
+          if (name) name.textContent = en ? SITE_NAME.en : SITE_NAME.ja;
+
+          var links = document.querySelectorAll('.app-nav a');
+          for (var i = 0; i < links.length; i++) {
+            var link = links[i];
+            var label = link.textContent.trim();
+            if (label === 'English') {
+              link.setAttribute('href', '#/en' + page);
+              link.classList.toggle('lang-active', en);
+            } else if (label === '日本語') {
+              link.setAttribute('href', '#' + page);
+              link.classList.toggle('lang-active', !en);
+            }
+          }
+        });
+      }
+
+      function mermaidPlugin(hook) {
+        hook.doneEach(function () {
+          if (window.mermaid) {
+            window.mermaid.run({ querySelector: '.markdown-section .mermaid:not([data-processed])' });
+          }
+        });
+      }
+
+      window.$docsify = {
+        name: SITE_NAME.ja,
+        nameLink: { '/en/': '#/en/', '/': '#/' },
+        repo: 'tokawa-ms/appservice-managed-instance-demo',
+        loadSidebar: true,
+        relativePath: true,
+        alias: {
+          '.*/en/(.*/)?_sidebar.md': '/en/_sidebar.md',
+          '.*/_sidebar.md': '/_sidebar.md'
+        },
+        subMaxLevel: 2,
+        maxLevel: 3,
+        auto2top: true,
+        // 404 のキーは正規表現として、サイトのベース パスを含むファイル パス (/<base>/en/xxx.md) と照合される。
+        notFoundPage: { '.*/en/': 'en/_404.md', '/': '_404.md' },
+        search: {
+          paths: 'auto',
+          depth: 3,
+          namespace: 'appservice-mi-demo',
+          pathNamespaces: ['/en'],
+          placeholder: { '/en/': 'Search', '/': '検索' },
+          noData: { '/en/': 'No results', '/': '見つかりませんでした' }
+        },
+        pagination: {
+          previousText: { '/en/': 'Previous', '/': '前へ' },
+          nextText: { '/en/': 'Next', '/': '次へ' },
+          crossChapter: true,
+          crossChapterText: true
+        },
+        copyCode: {
+          buttonText: { '/en/': 'Copy', '/': 'コピー' },
+          errorText: { '/en/': 'Error', '/': 'エラー' },
+          successText: { '/en/': 'Copied', '/': 'コピーしました' }
+        },
+        markdown: {
+          renderer: {
+            code: function (code, lang) {
+              if (lang === 'mermaid') {
+                return '<div class="mermaid">' + escapeHtml(code) + '</div>';
+              }
+              return this.origin.code.apply(this, arguments);
+            }
+          }
+        },
+        plugins: [languagePlugin, mermaidPlugin]
+      };
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3.0.0/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-powershell.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-csharp.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral', flowchart: { htmlLabels: true } });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Build output
+bin/
+obj/
+packages/
+TestResults/
+.vs/
+*.user
+*.suo
+
+# build.ps1 / deploy.ps1 / the video and screenshot scripts write their output to artifacts/.
+# Only the video tooling and the narration scripts are tracked.
+/artifacts/*
+!/artifacts/video/
+/artifacts/video/*
+!/artifacts/video/edit/
+!/artifacts/video/読み上げ原稿.md
+!/artifacts/video/narration-script-en.md
+
+# Videos are too large for the repository, and narration audio is synthesized with a personal voice.
+*.mp4
+*.wav
+*.mp3
+
+# Compiled Bicep templates
+infra/*.json
+!infra/main.parameters.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets, credentials and Azure CLI / azd state
+.env
+.env.*
+*.pfx
+*.publishsettings
+.azure/
+
+# Editors and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

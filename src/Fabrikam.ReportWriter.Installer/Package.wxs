@@ -1,0 +1,44 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Fabrikam ReportWriter CLI"
+           Manufacturer="Fabrikam, Inc."
+           Version="3.3.0.0"
+           UpgradeCode="C195B8E5-891B-46C7-B489-0D561C7DE3D5"
+           Scope="perMachine"
+           Language="1033">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="ARPCONTACT" Value="Fabrikam Support" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="FabrikamDir" Name="Fabrikam">
+        <Directory Id="INSTALLFOLDER" Name="ReportWriter" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="ReportWriter CLI" Level="1">
+      <ComponentGroupRef Id="CliFiles" />
+      <ComponentRef Id="ProductRegistration" />
+    </Feature>
+
+    <ComponentGroup Id="CliFiles" Directory="INSTALLFOLDER">
+      <Component Id="FrwCliExe">
+        <File Id="frwcli.exe" Source="$(FrwBinDir)frwcli.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="FrwCliConfig">
+        <File Id="frwcli.exe.config" Source="$(FrwBinDir)frwcli.exe.config" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- 呼び出し側アプリはこのキーからインストール先を探す。LicenseKey はレジストリ アダプター (Key Vault) が同じキーに書き込む。 -->
+    <Component Id="ProductRegistration" Directory="INSTALLFOLDER">
+      <RegistryKey Root="HKLM" Key="SOFTWARE\Fabrikam\ReportWriter">
+        <RegistryValue Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <RegistryValue Name="Version" Type="string" Value="3.3.0" />
+        <RegistryValue Name="Edition" Type="string" Value="Server" />
+      </RegistryKey>
+    </Component>
+  </Package>
+</Wix>

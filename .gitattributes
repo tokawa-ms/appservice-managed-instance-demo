@@ -1,0 +1,18 @@
+# Normalize text files in the repository; keep Windows line endings for Windows-only tooling.
+* text=auto
+*.ps1 text eol=crlf
+*.sln text eol=crlf
+*.csproj text eol=crlf
+*.wixproj text eol=crlf
+*.wxs text eol=crlf
+*.aspx text eol=crlf
+*.ashx text eol=crlf
+*.Master text eol=crlf
+*.config text eol=crlf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.msi binary
+*.dll binary
+*.zip binary

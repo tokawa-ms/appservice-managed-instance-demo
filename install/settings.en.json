@@ -1,0 +1,8 @@
+{
+  "timeZone": "Tokyo Standard Time",
+  "registry": {
+    "IssuerAddress": "Contoso Shinagawa Building 8F, 2-16-3 Konan, Minato-ku, Tokyo",
+    "IssuerPhone": "03-0000-1234",
+    "BankAccount": "Contoso Bank, Shinagawa Branch, Ordinary 1234567"
+  }
+}

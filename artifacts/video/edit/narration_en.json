@@ -1,0 +1,326 @@
+{
+  "language": "en-US",
+  "voice": "DragonLatestNeural",
+  "timeline": "work/timeline_en.json",
+  "video": "contoso-invoice-managed-instance-demo-en.mp4",
+  "output": "contoso-invoice-managed-instance-demo-en-narrated.mp4",
+  "script": "narration-script-en.md",
+  "aliases": {
+    "app.zip": "app dot zip",
+    "Install.ps1": "install dot P S one",
+    "isCustomMode": "is custom mode",
+    "HKLM": "H K L M",
+    "MSMQ": "M S M Q",
+    "RegAsm": "reg asm",
+    "VNet": "V net",
+    "Z:": "Z"
+  },
+  "cues": [
+    {
+      "id": "intro",
+      "part": "title",
+      "at": 0.3,
+      "screen": "Title",
+      "text": "Let's run a legacy Web Forms app on App Service."
+    },
+    {
+      "id": "same",
+      "part": "same",
+      "at": 0.6,
+      "screen": "Migration dashboard (zoom: same package deployed)",
+      "text": "We deployed the same app.zip to two plans."
+    },
+    {
+      "id": "scores",
+      "part": "same",
+      "at": 4.3,
+      "screen": "Zoom: 1 / 7 on B1, then 7 / 7 on MI",
+      "text": "On regular App Service, one of seven checks passed. On Managed Instance, all seven passed."
+    },
+    {
+      "id": "arch",
+      "part": "arch",
+      "at": 0.4,
+      "screen": "Architecture (zoom: configuration script)",
+      "text": "A Managed Instance plan provides the OS prerequisites with three features:"
+    },
+    {
+      "id": "arch_list",
+      "part": "arch",
+      "at": 5.0,
+      "screen": "Architecture (zoom: registry adapters, then storage mounts)",
+      "text": "configuration scripts, registry adapters, and storage mounts."
+    },
+    {
+      "id": "plan",
+      "part": "plan",
+      "at": 0.5,
+      "screen": "resources.bicep (zoom: isCustomMode and the plan's managed identity)",
+      "text": "In Bicep, set isCustomMode to true, and assign a managed identity to the plan."
+    },
+    {
+      "id": "install",
+      "part": "install",
+      "at": 0.5,
+      "screen": "resources.bicep (zoom: installScripts)",
+      "text": "Install.ps1 runs at every startup. The zip file comes from Blob Storage."
+    },
+    {
+      "id": "msi",
+      "part": "msi",
+      "at": 0.5,
+      "screen": "Install.ps1 (zoom: msiexec)",
+      "text": "The steps mirror the on-premises runbook. The third-party CLI is installed silently from its MSI."
+    },
+    {
+      "id": "regasm",
+      "part": "regasm",
+      "at": 0.6,
+      "screen": "Install.ps1 (zoom: RegAsm)",
+      "text": "Our in-house COM component is registered with RegAsm."
+    },
+    {
+      "id": "msmq",
+      "part": "msmq",
+      "at": 0.5,
+      "screen": "Install.ps1 (zoom: Install-WindowsFeature)",
+      "text": "MSMQ is added as a Windows feature."
+    },
+    {
+      "id": "tz",
+      "part": "tz",
+      "at": 0.5,
+      "screen": "Install.ps1 (zoom: Set-TimeZone)",
+      "text": "It also sets the Tokyo time zone, all with admin rights."
+    },
+    {
+      "id": "registry",
+      "part": "registry",
+      "at": 0.5,
+      "screen": "resources.bicep (zoom: registryAdapters)",
+      "text": "Registry adapters write Key Vault secrets as HKLM registry values."
+    },
+    {
+      "id": "mount",
+      "part": "mount",
+      "at": 0.5,
+      "screen": "resources.bicep (zoom: Azure Files mount)",
+      "text": "With a storage mount, Azure Files can map to Z:. Its connection string comes from Key Vault."
+    },
+    {
+      "id": "network",
+      "part": "network",
+      "at": 0.5,
+      "screen": "resources.bicep (zoom: storageMounts and network)",
+      "text": "VNet integration connects to Blob Storage and Key Vault, with public access turned off."
+    },
+    {
+      "id": "drive_std",
+      "part": "drive",
+      "at": 0.2,
+      "screen": "Dashboard, Z: drive (zoom: B1 error)",
+      "text": "Now let's verify. Regular App Service has no Z: drive."
+    },
+    {
+      "id": "drive_mi",
+      "part": "drive",
+      "at": 5.3,
+      "screen": "Z: drive (zoom: MI write test)",
+      "text": "On Managed Instance, it can read and write."
+    },
+    {
+      "id": "reg_std",
+      "part": "reg",
+      "at": 1.0,
+      "screen": "Registry (zoom: B1 error)",
+      "text": "Regular App Service doesn't even have the registry key."
+    },
+    {
+      "id": "reg_mi",
+      "part": "reg",
+      "at": 4.8,
+      "screen": "Registry (zoom: MI key)",
+      "text": "Managed Instance reads the values from HKLM."
+    },
+    {
+      "id": "reg_kv",
+      "part": "reg_more",
+      "at": 1.9,
+      "screen": "Registry (zoom: values from Key Vault)",
+      "text": "The company name and connection string come from Key Vault."
+    },
+    {
+      "id": "reg_script",
+      "part": "reg_more",
+      "at": 5.2,
+      "screen": "Registry (zoom: values written by the script)",
+      "text": "Values like the phone number were written by the script."
+    },
+    {
+      "id": "tool_std",
+      "part": "tool",
+      "at": 1.2,
+      "screen": "Third-party CLI (zoom: B1 error)",
+      "text": "Regular App Service doesn't have the third-party CLI."
+    },
+    {
+      "id": "tool_mi",
+      "part": "tool",
+      "at": 4.6,
+      "screen": "Third-party CLI (zoom: frwcli --version output)",
+      "text": "On Managed Instance, it runs and can create PDFs."
+    },
+    {
+      "id": "com_std",
+      "part": "com",
+      "at": 1.4,
+      "screen": "COM (zoom: B1 error)",
+      "text": "On regular App Service, the COM class isn't registered."
+    },
+    {
+      "id": "com_mi",
+      "part": "com",
+      "at": 4.6,
+      "screen": "COM (zoom: MI result)",
+      "text": "On Managed Instance, the object is created."
+    },
+    {
+      "id": "msmq_std",
+      "part": "msmq_row",
+      "at": 1.4,
+      "screen": "MSMQ (zoom: B1 error)",
+      "text": "Regular App Service has no MSMQ either."
+    },
+    {
+      "id": "msmq_mi",
+      "part": "msmq_row",
+      "at": 4.6,
+      "screen": "MSMQ (zoom: MI result)",
+      "text": "On Managed Instance, messages reach the queue."
+    },
+    {
+      "id": "setup",
+      "part": "setup",
+      "at": 1.0,
+      "screen": "Configuration script results (zoom: run summary)",
+      "text": "You can also check the configuration script's results. The same log goes to Log Analytics."
+    },
+    {
+      "id": "setup_steps",
+      "part": "setup_more",
+      "at": 1.0,
+      "screen": "Configuration script results (zoom: MSI to MSMQ steps)",
+      "text": "Each runbook step runs at every startup, so a replaced instance gets the same configuration."
+    },
+    {
+      "id": "issue",
+      "part": "inv_mi",
+      "at": 0.6,
+      "screen": "Invoicing on MI (zoom: issue button)",
+      "text": "Now, let's issue an invoice on Managed Instance."
+    },
+    {
+      "id": "steps",
+      "part": "inv_mi",
+      "at": 5.0,
+      "screen": "Invoicing on MI (zoom: the five steps)",
+      "text": "It goes through the registry, [150ms]COM, [150ms]the CLI, [150ms]the Z: drive, [150ms]and MSMQ."
+    },
+    {
+      "id": "result",
+      "part": "result",
+      "at": 0.6,
+      "screen": "Invoicing on MI (zoom: PDF link)",
+      "text": "All five steps succeeded."
+    },
+    {
+      "id": "pdf",
+      "part": "pdf",
+      "at": 0.5,
+      "screen": "Invoice PDF (full page)",
+      "text": "This is the invoice PDF that the third-party CLI created."
+    },
+    {
+      "id": "pdf_issuer",
+      "part": "pdf",
+      "at": 4.5,
+      "screen": "Invoice PDF (closer: issuer and registration no.)",
+      "text": "The issuer name and registration number come from the registry."
+    },
+    {
+      "id": "pdf_footer",
+      "part": "pdf",
+      "at": 9.4,
+      "screen": "Invoice PDF (closer: footer)",
+      "text": "The footer shows the CLI's details."
+    },
+    {
+      "id": "lists_z",
+      "part": "lists",
+      "at": 1.6,
+      "screen": "Invoicing on MI (zoom: issued invoices)",
+      "text": "The PDF was saved to the Z: drive."
+    },
+    {
+      "id": "lists_q",
+      "part": "lists",
+      "at": 5.0,
+      "screen": "Invoicing on MI (zoom: queue history)",
+      "text": "And MSMQ received a notification."
+    },
+    {
+      "id": "std_issue",
+      "part": "inv_std",
+      "at": 0.6,
+      "screen": "Invoicing on B1 (zoom: issue button)",
+      "text": "Let's try the same thing on regular App Service."
+    },
+    {
+      "id": "std_stop",
+      "part": "inv_std",
+      "at": 5.8,
+      "screen": "Invoicing on B1 (zoom: first step error)",
+      "text": "It stopped at the first step, the registry, because the key isn't in HKLM."
+    },
+    {
+      "id": "end",
+      "part": "end",
+      "at": 0.5,
+      "screen": "End card",
+      "text": "The app code stays the same. The plan provides the OS prerequisites."
+    }
+  ],
+  "doc": {
+    "title": "Narration script: Run OS-dependent .NET Framework apps on App Service with Managed Instance",
+    "bullets": [
+      "Video: `contoso-invoice-managed-instance-demo-en.mp4` ({duration}, 1920×1080, 30 fps, silent). The version with this narration is `contoso-invoice-managed-instance-demo-en-narrated.mp4`.",
+      "Times are positions in the video and show when each line is actually spoken in the narrated version. Each line starts at the beginning of its range.",
+      "Captions appear at the top of the screen, and a magnifier highlights the point being discussed. The four stages at the top right (Same app / MI setup / Verification / Invoicing) show the current position."
+    ],
+    "headings": {
+      "cues": "Script by segment",
+      "columns": [
+        "Time",
+        "Screen",
+        "Caption",
+        "Narration"
+      ],
+      "full": "Full script",
+      "ssml": "Pronunciation (SSML sub element)",
+      "term": "Written",
+      "reading": "Spoken as",
+      "notes": "Notes on the footage"
+    },
+    "same_caption": "(same as above)",
+    "no_caption": "(none)",
+    "ssml_note": "The narration replaces these terms with `<sub alias=\"spoken form\">term</sub>` before synthesis. narrate.py writes the SSML for each segment to `artifacts/video/narration/en` when it runs (not included in the repository).",
+    "notes": [
+      "Recorded on December 13, 2026 in East Asia. The Managed Instance plan is P1v4 (Windows Server 2022 Datacenter, .NET Framework 4.8); the comparison App Service plan is B1.",
+      "The Z: drive uses LocalStorage in this recording. Azure Files could not be mounted because subscription policy disables storage-account shared-key access. LocalStorage is temporary, has 2 GB capacity, and is not shared or persistent. The Bicep excerpt shows the default Azure Files configuration.",
+      "Install.ps1 1.2.0 completed its startup steps in about 44 seconds. Enabling MSMQ took about 42 seconds of that; MSI installation and COM registration also completed successfully.",
+      "The regular App Service comparison shows the constraints directly: the registry key is absent, the third-party CLI is not installed, the COM class is not registered, and MSMQ is unavailable.",
+      "The invoice, company, registration number, customer, and license details are fictional demo data. Fabrikam ReportWriter (frwcli.exe) is a simulated third-party command-line tool built in this repository.",
+      "The personal voice narration was synthesized with Azure AI Speech (DragonLatestNeural) and normalized to -16 LUFS. See the README's demo-video section for regeneration instructions."
+    ]
+  }
+}
